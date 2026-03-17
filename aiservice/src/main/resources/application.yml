@@ -1,0 +1,15 @@
+spring:
+  application:
+    name: ai-service
+  config:
+    import: optional:configserver:http://localhost:8888
+
+# Fallbacks when Config Server is unavailable.
+# (Config Server values still override these when reachable.)
+server:
+  port: 8083
+
+gemini:
+  api:
+    url: ${GEMINI_API_URL:https://generativelanguage.googleapis.com/v1beta/models/gemini-pro:generateContent?key=}
+    key: ${GEMINI_API_KEY:}

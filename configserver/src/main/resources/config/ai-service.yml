@@ -1,0 +1,41 @@
+server:
+  port: 8083
+
+spring:
+  application:
+    name: ai-service
+  data:
+    mongodb:
+      uri: ${AISERVICE_MONGODB_URI:mongodb://localhost:27017/fitnessrecommendation}
+      database: fitnessrecommendation
+  rabbitmq:
+    host: ${RABBITMQ_HOST:localhost}
+    port: ${RABBITMQ_PORT:5672}
+    username: ${RABBITMQ_USERNAME:guest}
+    password: ${RABBITMQ_PASSWORD:guest}
+
+
+eureka:
+  client:
+    serviceUrl:
+      defaultZone: http://localhost:8761/eureka/
+  instance:
+    prefer-ip-address: true
+    ip-address: 127.0.0.1
+
+
+rabbitmq:
+  exchange:
+    name: fitness.exchange
+  queue:
+    name: activity.queue
+  routing:
+    key: activity.tracking
+
+gemini:
+  api:
+    # Default to the most commonly available v1beta model for generateContent.
+    # You can override the full URL via env var GEMINI_API_URL if needed.
+    url: ${GEMINI_API_URL:https://generativelanguage.googleapis.com/v1beta/models/gemini-3-flash-preview:generateContent?key=}
+    # Provide your key via environment variable GEMINI_API_KEY (do not hardcode secrets).
+    key: ${GEMINI_API_KEY:AIzaSyDIWeQZmVnn0U5dfdC6Sk8Y6RGS42z_Wog}
